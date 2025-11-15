@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Palette Generator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Color Palette Generator</h1>
+      <p class="subtitle">Extract beautiful color palettes from any image</p>
+    </header>
+
+    <div class="upload-section" id="uploadSection">
+      <div class="upload-icon">
+        <i class="fas fa-image"></i>
+      </div>
+      <div class="upload-text">Drop an image or click to upload</div>
+      <div class="upload-hint">JPG, PNG, GIF supported • Best with colorful images</div>
+      <button class="upload-btn" id="uploadBtn">
+        <i class="fas fa-cloud-upload-alt"></i> Choose Image
+      </button>
+      <input type="file" id="fileInput" accept="image/*">
+    </div>
+
+    <div class="loader" id="loader">
+      <i class="fas fa-spinner"></i>
+      <p style="margin-top: 16px;">Extracting colors...</p>
+    </div>
+
+    <div class="result-section" id="resultSection">
+      <div class="image-preview-section">
+        <div class="preview-header">
+          <div class="preview-title">
+            <i class="fas fa-image"></i> Original Image
+          </div>
+          <button class="change-image-btn" id="changeImageBtn">
+            <i class="fas fa-sync-alt"></i> Change Image
+          </button>
+        </div>
+        <div class="image-preview" id="imagePreview"></div>
+      </div>
+
+      <div class="palette-section">
+        <div class="palette-header">
+          <div class="palette-title">
+            <i class="fas fa-palette"></i> Color Palette
+          </div>
+          <div class="palette-controls">
+            <label class="control-label">Colors:</label>
+            <select class="color-count-select" id="colorCount">
+              <option value="5">5</option>
+              <option value="6" selected>6</option>
+              <option value="8">8</option>
+              <option value="10">10</option>
+            </select>
+            <button class="regenerate-btn" id="regenerateBtn">
+              <i class="fas fa-redo"></i> Regenerate
+            </button>
+          </div>
+        </div>
+        
+        <div class="color-grid" id="colorGrid"></div>
+
+        <div class="export-section">
+          <button class="export-btn" id="exportCSSBtn">
+            <i class="fas fa-code"></i> Export as CSS
+          </button>
+          <button class="export-btn" id="exportJSONBtn">
+            <i class="fas fa-file-code"></i> Export as JSON
+          </button>
+          <button class="export-btn" id="copyAllBtn">
+            <i class="fas fa-copy"></i> Copy All Colors
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toastMessage">Copied!</span>
+  </div>
+
+  <canvas id="canvas" style="display: none;"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
